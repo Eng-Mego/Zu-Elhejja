@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>جدول محاسبة النفس — العشر الأوائل من ذي الحجة ١٤٤٦</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  min-height:100vh;
+  background:linear-gradient(160deg,#06180d 0%,#040e16 55%,#080814 100%);
+  color:#e8d5a3;
+  font-family:'Cairo','Tahoma',Arial,sans-serif;
+  direction:rtl;
+}
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:#2d5a3a;border-radius:10px}
+
+.orb{position:fixed;border-radius:50%;pointer-events:none;z-index:0}
+.wrap{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:0 16px 80px}
+
+/* ── Header ── */
+.hdr{text-align:center;padding:28px 0 18px}
+.hdr-emoji{font-size:30px;margin-bottom:6px}
+.hdr h1{
+  font-family:'Amiri',serif;font-size:clamp(20px,5vw,36px);font-weight:700;
+  background:linear-gradient(130deg,#c9a227 0%,#f0dfa0 50%,#c9a227 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  line-height:1.4;margin-bottom:4px;
+}
+.hdr-sub{color:rgba(232,213,163,0.5);font-size:14px}
+
+/* ── Stats ── */
+.stats-card{
+  background:linear-gradient(145deg,#0c2218,#081814);
+  border:1px solid rgba(201,162,39,0.22);border-radius:22px;
+  padding:22px 24px;margin-bottom:22px;
+  display:flex;align-items:center;gap:24px;flex-wrap:wrap;
+}
+.stat-nums{flex:1;min-width:180px}
+.stat-label{font-size:12px;color:rgba(232,213,163,0.45);margin-bottom:10px}
+.stat-row{display:flex;gap:20px;flex-wrap:wrap;margin-bottom:12px}
+.stat-item .val{font-size:20px;font-weight:700;line-height:1}
+.stat-item .lbl{font-size:11px;color:rgba(232,213,163,0.38);margin-top:2px}
+.progress-bar{height:5px;background:rgba(255,255,255,0.06);border-radius:3px;overflow:hidden;max-width:400px}
+.progress-fill{height:100%;background:linear-gradient(90deg,#2d7a4f,#34d399);border-radius:3px;transition:width .5s ease}
+.reset-btn{
+  background:rgba(239,68,68,0.07);border:1px solid rgba(239,68,68,0.18);
+  color:rgba(239,68,68,0.65);border-radius:10px;padding:8px 14px;
+  cursor:pointer;font-size:12px;font-family:'Cairo',sans-serif;flex-shrink:0;
+}
+.reset-btn:hover{background:rgba(239,68,68,0.13)}
+
+/* ── Tabs ── */
+.tabs{display:flex;gap:8px;margin-bottom:20px;justify-content:center}
+.tab-btn{
+  padding:8px 22px;border-radius:20px;border:1px solid rgba(201,162,39,0.22);
+  cursor:pointer;font-family:'Cairo',sans-serif;font-size:13px;font-weight:600;
+  transition:all .18s;background:transparent;color:rgba(232,213,163,0.55);
+}
+.tab-btn.on{background:rgba(201,162,39,0.13);border-color:rgba(201,162,39,0.5);color:#c9a227}
+
+/* ── Day cards ── */
+.days-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:13px;margin-bottom:26px}
+.day-card{
+  background:linear-gradient(150deg,#0c2218,#081710);
+  border:1px solid rgba(201,162,39,0.18);border-radius:18px;
+  padding:18px 14px 16px;cursor:pointer;
+  transition:transform .22s,border-color .22s,box-shadow .22s;
+  position:relative;overflow:hidden;
+}
+.day-card::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(201,162,39,0.04) 0%,transparent 60%);pointer-events:none}
+.day-card:hover{transform:translateY(-5px);border-color:rgba(201,162,39,0.45);box-shadow:0 16px 48px rgba(0,0,0,.45)}
+.day-card.complete{background:linear-gradient(150deg,#0c2e1c,#071e10);border-color:rgba(52,211,153,0.35)}
+.day-card.eid{background:linear-gradient(150deg,#1a1408,#0f0c04);border-color:rgba(251,191,36,0.35)}
+.day-badge{
+  position:absolute;top:9px;left:9px;
+  display:inline-block;padding:2px 8px;border-radius:8px;font-size:10px;font-weight:700;
+}
+.ring-wrap{display:flex;justify-content:center;position:relative;margin-bottom:11px}
+.ring-label{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.day-name{text-align:center;font-size:13px;font-weight:600;color:#e8d5a3;margin-bottom:2px}
+.day-pct{text-align:center;font-size:10px;color:rgba(232,213,163,0.35)}
+.day-star{text-align:center;font-size:16px;margin-top:4px}
+
+/* ── Category bars ── */
+.cat-section{
+  background:rgba(201,162,39,0.04);border:1px solid rgba(201,162,39,0.1);
+  border-radius:18px;padding:18px 20px;margin-bottom:20px;
+}
+.cat-section-title{font-size:13px;font-weight:700;color:#c9a227;margin-bottom:16px}
+.cat-bar-row{margin-bottom:12px}
+.cat-bar-top{display:flex;justify-content:space-between;margin-bottom:5px}
+.cat-bar-label{font-size:13px;color:rgba(232,213,163,0.75)}
+.cat-bar-count{font-size:12px;font-weight:700}
+.cat-bar-track{height:6px;background:rgba(255,255,255,0.05);border-radius:3px;overflow:hidden}
+.cat-bar-fill{height:100%;border-radius:3px;opacity:.85;transition:width .5s ease}
+
+/* ── Ayah ── */
+.ayah-card{text-align:center;padding:18px 24px;background:rgba(201,162,39,0.04);border:1px solid rgba(201,162,39,0.1);border-radius:16px}
+.ayah-text{font-family:'Amiri',serif;font-size:18px;color:#c9a227;line-height:2}
+.ayah-ref{font-size:12px;color:rgba(232,213,163,0.35);margin-top:4px}
+
+/* ── Table ── */
+.tbl-wrap{border-radius:14px;border:1px solid rgba(201,162,39,0.13);overflow:auto}
+table{border-collapse:collapse;width:100%;min-width:760px}
+th,td{padding:7px 9px;font-size:12px;text-align:center;border:1px solid rgba(201,162,39,0.09)}
+th{background:rgba(201,162,39,0.07);color:#c9a227;font-weight:700}
+td.lbl{text-align:right;color:#e8d5a3;font-size:13px;min-width:145px;padding-right:12px}
+td.cat-hd{font-weight:700;font-size:13px}
+tr:hover td{background:rgba(201,162,39,0.025)}
+.dot{width:14px;height:14px;border-radius:3px;margin:auto;cursor:pointer;transition:transform .14s}
+.dot:hover{transform:scale(1.4)}
+.dot.on{background:#34d399}
+.dot.off{background:transparent;border:1.5px solid rgba(201,162,39,0.28)}
+.tot-row td{border-top:2px solid rgba(201,162,39,0.2)}
+
+/* ── Panel overlay ── */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,0.65);z-index:199;backdrop-filter:blur(3px)}
+.panel{
+  position:fixed;top:0;right:0;width:min(500px,100vw);height:100vh;
+  background:linear-gradient(175deg,#0c1e14 0%,#06100a 100%);
+  border-left:1px solid rgba(201,162,39,0.18);z-index:200;overflow-y:auto;
+  animation:pIn .28s cubic-bezier(.4,0,.2,1);
+  box-shadow:-30px 0 80px rgba(0,0,0,.65);
+}
+@keyframes pIn{from{transform:translateX(100%)}to{transform:translateX(0)}}
+.panel-hdr{
+  padding:20px 18px 14px;border-bottom:1px solid rgba(201,162,39,0.1);
+  background:rgba(201,162,39,0.03);position:sticky;top:0;z-index:2;
+  backdrop-filter:blur(8px);
+}
+.panel-title-row{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px}
+.panel-title{font-family:'Amiri',serif;font-size:22px;color:#c9a227;font-weight:700;margin-bottom:4px}
+.panel-nav{display:flex;gap:8px;justify-content:space-between;align-items:center}
+.nav-btn{
+  background:transparent;border:1px solid rgba(201,162,39,0.2);
+  color:rgba(232,213,163,0.7);border-radius:8px;padding:5px 14px;
+  cursor:pointer;font-size:12px;font-family:'Cairo',sans-serif;transition:all .15s;
+}
+.nav-btn:hover:not(:disabled){border-color:rgba(201,162,39,0.4);color:#c9a227}
+.nav-btn:disabled{opacity:.25;cursor:default}
+.nav-count{font-size:12px;color:rgba(232,213,163,0.4)}
+.prog-stripe{height:3px;background:rgba(255,255,255,0.04)}
+.prog-stripe-fill{height:100%;background:linear-gradient(90deg,#2d7a4f,#34d399);transition:width .45s ease}
+.close-btn{
+  background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.09);
+  color:#e8d5a3;border-radius:8px;width:32px;height:32px;cursor:pointer;
+  font-size:20px;display:flex;align-items:center;justify-content:center;font-family:inherit;
+  flex-shrink:0;
+}
+
+/* ── Checklist ── */
+.panel-body{padding:18px 16px 80px}
+.cat-group{margin-bottom:24px}
+.cat-group-hdr{
+  display:flex;align-items:center;gap:10px;padding:8px 12px;
+  border-radius:10px;margin-bottom:10px;
+}
+.cat-group-title{font-size:14px;font-weight:700}
+.cat-group-count{margin-right:auto;font-size:12px;font-weight:700}
+.chk-row{
+  display:flex;align-items:center;gap:12px;padding:9px 10px;
+  border-radius:10px;cursor:pointer;transition:background .15s,border-color .15s;
+  border:1px solid transparent;user-select:none;margin-bottom:3px;
+}
+.chk-row:hover{background:rgba(201,162,39,0.06);border-color:rgba(201,162,39,0.12)}
+.chk-row.done{background:rgba(52,211,153,0.07);border-color:rgba(52,211,153,0.2)}
+.chk{
+  width:22px;height:22px;border-radius:6px;border:2px solid rgba(201,162,39,0.35);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  transition:all .18s;background:transparent;
+}
+.chk.done{background:#34d399;border-color:#34d399}
+.chk-label{font-size:14px;flex:1;transition:color .15s}
+.chk-label.done{color:#34d399;font-weight:600}
+.sparkle{font-size:13px;opacity:.65}
+
+/* ── Notes ── */
+.notes-section{margin-top:6px}
+.notes-label{font-size:13px;color:rgba(232,213,163,0.5);margin-bottom:8px;font-weight:600}
+textarea{
+  background:rgba(255,255,255,0.04);border:1px solid rgba(201,162,39,0.18);
+  border-radius:10px;color:#e8d5a3;font-family:'Cairo',sans-serif;
+  font-size:13px;padding:10px 12px;width:100%;resize:vertical;
+  outline:none;direction:rtl;transition:border-color .2s;min-height:80px;
+}
+textarea:focus{border-color:rgba(201,162,39,0.42)}
+
+/* ── Special day cards ── */
+.arafa-card{
+  margin-top:16px;padding:14px 16px;
+  background:rgba(201,162,39,0.06);border:1px solid rgba(201,162,39,0.18);border-radius:12px;
+}
+.arafa-ayah{font-family:'Amiri',serif;font-size:15px;color:#c9a227;line-height:1.9;margin-bottom:6px}
+.arafa-dua{font-size:12px;color:rgba(232,213,163,0.5);line-height:1.7}
+.eid-card{
+  margin-top:16px;padding:14px 16px;
+  background:rgba(251,191,36,0.06);border:1px solid rgba(251,191,36,0.2);
+  border-radius:12px;text-align:center;
+}
+.eid-emoji{font-size:22px;margin-bottom:6px}
+.eid-text{font-family:'Amiri',serif;font-size:16px;color:#fbbf24;line-height:1.8}
+.eid-sub{font-size:12px;color:rgba(251,191,36,0.55);margin-top:4px}
+.complete-card{
+  margin-top:18px;padding:16px;text-align:center;
+  background:rgba(52,211,153,0.07);border:1px solid rgba(52,211,153,0.22);border-radius:14px;
+}
+.complete-emoji{font-size:30px;margin-bottom:6px}
+.complete-title{color:#34d399;font-weight:700;font-size:16px;margin-bottom:3px}
+.complete-sub{color:rgba(52,211,153,0.6);font-size:13px}
+
+/* ── Ring SVG ── */
+.ring-container{position:relative;display:inline-block}
+.ring-inner{
+  position:absolute;inset:0;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+}
+</style>
+</head>
+<body>
+
+<!-- ambient orbs -->
+<div class="orb" style="top:-160px;right:-160px;width:420px;height:420px;background:radial-gradient(circle,rgba(45,122,79,0.14) 0%,transparent 70%)"></div>
+<div class="orb" style="bottom:-200px;left:-120px;width:520px;height:520px;background:radial-gradient(circle,rgba(201,162,39,0.07) 0%,transparent 70%)"></div>
+
+<div class="wrap">
+
+  <!-- Header -->
+  <div class="hdr">
+    <div class="hdr-emoji">🌙</div>
+    <h1>جدول محاسبة النفس</h1>
+    <div class="hdr-sub">العشر الأوائل من ذي الحجة ١٤٤٦ هـ</div>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats-card">
+    <div class="ring-container" id="main-ring">
+      <svg width="96" height="96" style="transform:rotate(-90deg);display:block">
+        <circle cx="48" cy="48" r="40" fill="none" stroke="#1a2d1a" stroke-width="8"/>
+        <circle id="main-ring-circle" cx="48" cy="48" r="40" fill="none" stroke="#c9a227" stroke-width="8" stroke-linecap="round" stroke-dasharray="0 251.33" style="transition:stroke-dasharray .55s cubic-bezier(.4,0,.2,1)"/>
+      </svg>
+      <div class="ring-inner">
+        <span id="main-pct" style="font-size:17px;font-weight:700;color:#c9a227">0%</span>
+        <span style="font-size:9px;color:rgba(232,213,163,0.4);margin-top:1px">إجمالي</span>
+      </div>
+    </div>
+
+    <div class="stat-nums">
+      <div class="stat-label">الإنجاز الكلي خلال العشر الأوائل</div>
+      <div class="stat-row">
+        <div class="stat-item">
+          <div class="val" id="s-total" style="color:#c9a227">0/190</div>
+          <div class="lbl">إجمالي الأعمال</div>
+        </div>
+        <div class="stat-item">
+          <div class="val" id="s-complete" style="color:#34d399">0/10</div>
+          <div class="lbl">أيام مكتملة</div>
+        </div>
+        <div class="stat-item">
+          <div class="val" id="s-started" style="color:#7dd3fc">0/10</div>
+          <div class="lbl">أيام بدأت</div>
+        </div>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="main-progress" style="width:0%"></div>
+      </div>
+    </div>
+
+    <button class="reset-btn" onclick="resetAll()">🗑 إعادة ضبط</button>
+  </div>
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <button class="tab-btn on" id="tab-dashboard" onclick="switchTab('dashboard')">📊 لوحة المتابعة</button>
+    <button class="tab-btn" id="tab-table" onclick="switchTab('table')">📋 الجدول الكامل</button>
+  </div>
+
+  <!-- Dashboard tab -->
+  <div id="view-dashboard">
+    <div class="days-grid" id="days-grid"></div>
+
+    <div class="cat-section">
+      <div class="cat-section-title">تفاصيل الإنجاز حسب النوع</div>
+      <div id="cat-bars"></div>
+    </div>
+
+    <div class="ayah-card">
+      <div class="ayah-text">﴿ وَيَذْكُرُوا اسْمَ اللَّهِ فِي أَيَّامٍ مَّعْلُومَاتٍ ﴾</div>
+      <div class="ayah-ref">سورة الحج — الآية ٢٨</div>
+    </div>
+  </div>
+
+  <!-- Table tab -->
+  <div id="view-table" style="display:none">
+    <div class="tbl-wrap">
+      <table id="main-table"></table>
+    </div>
+  </div>
+
+</div>
+
+<!-- Overlay -->
+<div class="overlay" id="overlay" style="display:none" onclick="closePanel()"></div>
+
+<!-- Panel -->
+<div class="panel" id="panel" style="display:none">
+  <div class="panel-hdr">
+    <div class="panel-title-row">
+      <div>
+        <div class="panel-title" id="panel-title"></div>
+        <div id="panel-badge"></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px">
+        <div class="ring-container">
+          <svg id="panel-ring-svg" width="48" height="48" style="transform:rotate(-90deg);display:block">
+            <circle cx="24" cy="24" r="19" fill="none" stroke="#1a2d1a" stroke-width="4"/>
+            <circle id="panel-ring-circle" cx="24" cy="24" r="19" fill="none" stroke="#c9a227" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 119.38" style="transition:stroke-dasharray .45s ease"/>
+          </svg>
+          <div class="ring-inner">
+            <span id="panel-ring-pct" style="font-size:10px;font-weight:700;color:#c9a227"></span>
+          </div>
+        </div>
+        <button class="close-btn" onclick="closePanel()">×</button>
+      </div>
+    </div>
+    <div class="panel-nav">
+      <button class="nav-btn" id="btn-prev" onclick="panelNav(-1)">◀ السابق</button>
+      <span class="nav-count" id="panel-count"></span>
+      <button class="nav-btn" id="btn-next" onclick="panelNav(1)">التالي ▶</button>
+    </div>
+  </div>
+  <div class="prog-stripe">
+    <div class="prog-stripe-fill" id="panel-stripe" style="width:0%"></div>
+  </div>
+  <div class="panel-body" id="panel-body"></div>
+</div>
+
+<script>
+// ──────────────────────────────────────────────
+// DATA
+// ──────────────────────────────────────────────
+const CATS = [
+  {
+    id:'salah', label:'الصلاة في وقتها',
+    color:'#34d399', bg:'rgba(52,211,153,0.08)', border:'rgba(52,211,153,0.2)',
+    items:[
+      {id:'fajr',    label:'صلاة الفجر'},
+      {id:'dhuhr',   label:'صلاة الظهر'},
+      {id:'asr',     label:'صلاة العصر'},
+      {id:'maghrib', label:'صلاة المغرب'},
+      {id:'isha',    label:'صلاة العشاء'},
+    ]
+  },
+  {
+    id:'nawafil', label:'النوافل والأعمال الصالحة',
+    color:'#7dd3fc', bg:'rgba(125,211,252,0.08)', border:'rgba(125,211,252,0.2)',
+    items:[
+      {id:'siyam',   label:'الصيام'},
+      {id:'qiyam',   label:'قيام الليل'},
+      {id:'rawatib', label:'السنن الرواتب'},
+      {id:'quran',   label:'قراءة القرآن'},
+      {id:'birr',    label:'بر الوالدين'},
+      {id:'rahim',   label:'صلة الرحم'},
+      {id:'sadaqah', label:'الصدقة'},
+    ]
+  },
+  {
+    id:'adhkar', label:'الأذكار',
+    color:'#fbbf24', bg:'rgba(251,191,36,0.08)', border:'rgba(251,191,36,0.2)',
+    items:[
+      {id:'tahleel',    label:'التهليل والتكبير'},
+      {id:'sabah',      label:'أذكار الصباح'},
+      {id:'masa',       label:'أذكار المساء'},
+      {id:'istighfar',  label:'الاستغفار'},
+      {id:'salat_nabi', label:'الصلاة على النبي ﷺ'},
+    ]
+  },
+  {
+    id:'dua', label:'الدعاء',
+    color:'#c084fc', bg:'rgba(192,132,252,0.08)', border:'rgba(192,132,252,0.2)',
+    items:[
+      {id:'dua_self',    label:'لك ولأهلك'},
+      {id:'dua_muslims', label:'للمسلمين'},
+    ]
+  }
+];
+
+const ALL_IDS = CATS.flatMap(c => c.items.map(i => i.id));
+const TOTAL = ALL_IDS.length; // 19
+
+const DAYS = [
+  {num:1,  name:'اليوم الأول',   ar:'١'},
+  {num:2,  name:'اليوم الثاني',  ar:'٢'},
+  {num:3,  name:'اليوم الثالث',  ar:'٣'},
+  {num:4,  name:'اليوم الرابع',  ar:'٤'},
+  {num:5,  name:'اليوم الخامس',  ar:'٥'},
+  {num:6,  name:'اليوم السادس',  ar:'٦'},
+  {num:7,  name:'اليوم السابع',  ar:'٧'},
+  {num:8,  name:'يوم التروية',   ar:'٨', badge:'التروية', special:true},
+  {num:9,  name:'يوم عرفة',      ar:'٩', badge:'عرفة', special:true, golden:true},
+  {num:10, name:'يوم العيد',     ar:'١٠', badge:'العيد', special:true, eid:true},
+];
+
+// ──────────────────────────────────────────────
+// STATE
+// ──────────────────────────────────────────────
+function initState(){
+  const s={};
+  DAYS.forEach(d=>{s[d.num]={checks:{},notes:''};});
+  return s;
+}
+
+let state = initState();
+let selectedDay = null;
+
+function load(){
+  try{
+    const raw = localStorage.getItem('dhulhijja1446');
+    if(raw) state = JSON.parse(raw);
+    // ensure all day keys exist
+    DAYS.forEach(d=>{
+      if(!state[d.num]) state[d.num]={checks:{},notes:''};
+      if(!state[d.num].checks) state[d.num].checks={};
+      if(!state[d.num].notes) state[d.num].notes='';
+    });
+  }catch(e){}
+}
+
+function save(){
+  try{ localStorage.setItem('dhulhijja1446', JSON.stringify(state)); }catch(e){}
+}
+
+// ──────────────────────────────────────────────
+// HELPERS
+// ──────────────────────────────────────────────
+function cnt(n){ return ALL_IDS.filter(id=>state[n]?.checks?.[id]).length; }
+function pct(n){ return cnt(n)/TOTAL; }
+function catCnt(n,catId){
+  const cat=CATS.find(c=>c.id===catId);
+  return cat ? cat.items.filter(i=>state[n]?.checks?.[i.id]).length : 0;
+}
+function totalDone(){ return DAYS.reduce((s,d)=>s+cnt(d.num),0); }
+function totalPct(){ return totalDone()/(DAYS.length*TOTAL); }
+
+function ringColor(n){
+  const p=pct(n);
+  if(p===1) return '#34d399';
+  if(p>0.6)  return '#fbbf24';
+  if(p>0)    return '#60a5fa';
+  return '#2d4a3a';
+}
+
+function makeRing(pct,size,stroke,color,track){
+  const r=(size-stroke*2)/2;
+  const circ=2*Math.PI*r;
+  const cx=size/2;
+  return `<svg width="${size}" height="${size}" style="transform:rotate(-90deg);display:block">
+    <circle cx="${cx}" cy="${cx}" r="${r}" fill="none" stroke="${track}" stroke-width="${stroke}"/>
+    <circle cx="${cx}" cy="${cx}" r="${r}" fill="none" stroke="${pct>0?color:'transparent'}"
+      stroke-width="${stroke}" stroke-linecap="round"
+      stroke-dasharray="${circ*pct} ${circ}"
+      style="transition:stroke-dasharray .55s cubic-bezier(.4,0,.2,1)"/>
+  </svg>`;
+}
+
+// ──────────────────────────────────────────────
+// RENDER
+// ──────────────────────────────────────────────
+function renderStats(){
+  const tp=totalPct();
+  const td=totalDone();
+  const compDays=DAYS.filter(d=>cnt(d.num)===TOTAL).length;
+  const startDays=DAYS.filter(d=>cnt(d.num)>0).length;
+  const circ=251.33;
+
+  document.getElementById('main-ring-circle').setAttribute('stroke-dasharray',
+    `${circ*tp} ${circ}`);
+  document.getElementById('main-ring-circle').style.stroke=tp===1?'#34d399':'#c9a227';
+  document.getElementById('main-pct').textContent=Math.round(tp*100)+'%';
+  document.getElementById('s-total').textContent=`${td}/${DAYS.length*TOTAL}`;
+  document.getElementById('s-complete').textContent=`${compDays}/10`;
+  document.getElementById('s-started').textContent=`${startDays}/10`;
+  document.getElementById('main-progress').style.width=`${tp*100}%`;
+}
+
+function renderDaysGrid(){
+  const grid=document.getElementById('days-grid');
+  grid.innerHTML='';
+  DAYS.forEach(day=>{
+    const c=cnt(day.num);
+    const p=pct(day.num);
+    const isComplete=c===TOTAL;
+    const rc=day.eid||day.golden?'#c9a227':ringColor(day.num);
+
+    const card=document.createElement('div');
+    card.className='day-card'+(isComplete?' complete':'')+(day.eid?' eid':'');
+    card.onclick=()=>openPanel(day.num);
+
+    let badgeHtml='';
+    if(day.badge){
+      const bc=day.eid?'rgba(251,191,36,0.13)':'rgba(201,162,39,0.1)';
+      const bBorder=day.eid?'rgba(251,191,36,0.28)':'rgba(201,162,39,0.22)';
+      const bColor=day.eid?'#fbbf24':'#c9a227';
+      badgeHtml=`<span class="day-badge" style="background:${bc};border:1px solid ${bBorder};color:${bColor}">${day.badge}</span>`;
+    }
+
+    card.innerHTML=`
+      ${badgeHtml}
+      <div class="ring-wrap" style="margin-top:${day.badge?'18px':'0'}">
+        ${makeRing(p,68,5,rc,'#0a1810')}
+        <div class="ring-label">
+          <span style="font-size:12px;font-weight:700;color:${isComplete?'#34d399':'#c9a227'};line-height:1">${c}/${TOTAL}</span>
+        </div>
+      </div>
+      <div class="day-name" style="color:${day.eid?'#fbbf24':'#e8d5a3'}">${day.name}</div>
+      <div class="day-pct">${Math.round(p*100)}% مكتمل</div>
+      ${isComplete?'<div class="day-star">⭐</div>':''}
+    `;
+    grid.appendChild(card);
+  });
+}
+
+function renderCatBars(){
+  const el=document.getElementById('cat-bars');
+  el.innerHTML='';
+  CATS.forEach(cat=>{
+    const catItems=cat.items.length;
+    const catDone=DAYS.reduce((s,d)=>s+catCnt(d.num,cat.id),0);
+    const catTotal=DAYS.length*catItems;
+    const p=catTotal?catDone/catTotal:0;
+    el.innerHTML+=`
+      <div class="cat-bar-row">
+        <div class="cat-bar-top">
+          <span class="cat-bar-label">${cat.label}</span>
+          <span class="cat-bar-count" style="color:${cat.color}">${catDone}/${catTotal}</span>
+        </div>
+        <div class="cat-bar-track">
+          <div class="cat-bar-fill" style="width:${p*100}%;background:${cat.color}"></div>
+        </div>
+      </div>`;
+  });
+}
+
+function renderTable(){
+  const tbl=document.getElementById('main-table');
+  let html='<thead><tr>';
+  html+=`<th style="text-align:right;min-width:145px">الأعمال اليومية</th>`;
+  DAYS.forEach(d=>{
+    html+=`<th style="min-width:46px"><div style="font-size:13px;color:#c9a227">${d.ar}</div>${d.badge?`<div style="font-size:9px;color:rgba(201,162,39,0.5);margin-top:1px">${d.badge}</div>`:''}</th>`;
+  });
+  html+=`<th style="min-width:52px;color:rgba(232,213,163,0.6)">الإجمالي</th>`;
+  html+='</tr></thead><tbody>';
+
+  CATS.forEach(cat=>{
+    html+=`<tr><td colspan="${DAYS.length+2}" class="cat-hd" style="color:${cat.color};background:${cat.bg};border-color:${cat.border}">${cat.label}</td></tr>`;
+    cat.items.forEach(item=>{
+      const itemTotal=DAYS.filter(d=>state[d.num]?.checks?.[item.id]).length;
+      const itColor=itemTotal===10?'#34d399':itemTotal>0?cat.color:'rgba(232,213,163,0.25)';
+      html+=`<tr><td class="lbl">${item.label}</td>`;
+      DAYS.forEach(d=>{
+        const on=!!state[d.num]?.checks?.[item.id];
+        html+=`<td onclick="toggleItem(${d.num},'${item.id}')"><div class="dot ${on?'on':'off'}" title="${item.label} — ${d.name}"></div></td>`;
+      });
+      html+=`<td style="font-weight:700;color:${itColor};font-size:13px">${itemTotal}/10</td></tr>`;
+    });
+  });
+
+  // totals
+  html+=`<tr class="tot-row"><td class="lbl" style="font-weight:700;color:#c9a227">مجموع اليوم</td>`;
+  DAYS.forEach(d=>{
+    const c=cnt(d.num);
+    const cc=c===TOTAL?'#34d399':c>0?'#c9a227':'rgba(232,213,163,0.25)';
+    html+=`<td style="font-weight:700;font-size:13px;color:${cc}">${c}</td>`;
+  });
+  html+=`<td style="font-weight:700;color:#c9a227;font-size:13px">${totalDone()}</td></tr>`;
+
+  // pct row
+  html+=`<tr><td class="lbl" style="color:rgba(232,213,163,0.45);font-size:12px">نسبة الإنجاز</td>`;
+  DAYS.forEach(d=>{
+    const p=pct(d.num);
+    const pc=p===1?'#34d399':p>0?'rgba(201,162,39,0.75)':'rgba(232,213,163,0.2)';
+    html+=`<td style="font-size:11px;color:${pc}">${Math.round(p*100)}%</td>`;
+  });
+  html+=`<td style="font-size:12px;color:#c9a227;font-weight:700">${Math.round(totalPct()*100)}%</td></tr>`;
+
+  html+='</tbody>';
+  tbl.innerHTML=html;
+}
+
+function renderPanel(){
+  if(!selectedDay) return;
+  const day=DAYS.find(d=>d.num===selectedDay);
+  const c=cnt(selectedDay);
+  const p=pct(selectedDay);
+  const circ=119.38;
+
+  document.getElementById('panel-title').textContent=day.name;
+  // badge
+  if(day.badge){
+    const bc=day.eid?'rgba(251,191,36,0.13)':'rgba(201,162,39,0.1)';
+    const bBorder=day.eid?'rgba(251,191,36,0.28)':'rgba(201,162,39,0.22)';
+    const bColor=day.eid?'#fbbf24':'#c9a227';
+    document.getElementById('panel-badge').innerHTML=
+      `<span style="display:inline-block;padding:2px 8px;border-radius:8px;font-size:10px;font-weight:700;background:${bc};border:1px solid ${bBorder};color:${bColor}">${day.badge}</span>`;
+  } else {
+    document.getElementById('panel-badge').innerHTML='';
+  }
+  // ring
+  const pColor=p===1?'#34d399':'#c9a227';
+  document.getElementById('panel-ring-circle').setAttribute('stroke-dasharray',`${circ*p} ${circ}`);
+  document.getElementById('panel-ring-circle').style.stroke=pColor;
+  document.getElementById('panel-ring-pct').textContent=Math.round(p*100)+'%';
+  document.getElementById('panel-ring-pct').style.color=pColor;
+  // stripe
+  document.getElementById('panel-stripe').style.width=`${p*100}%`;
+  // count
+  document.getElementById('panel-count').textContent=`${c}/${TOTAL} عمل مُنجز`;
+  // nav
+  document.getElementById('btn-prev').disabled=selectedDay===1;
+  document.getElementById('btn-next').disabled=selectedDay===10;
+
+  // body
+  let body='';
+  CATS.forEach(cat=>{
+    const cc=catCnt(selectedDay,cat.id);
+    const ct=cat.items.length;
+    body+=`<div class="cat-group">
+      <div class="cat-group-hdr" style="background:${cat.bg};border:1px solid ${cat.border}">
+        <span class="cat-group-title" style="color:${cat.color}">${cat.label}</span>
+        <span class="cat-group-count" style="color:${cc===ct?'#34d399':'rgba(232,213,163,0.38)'}">${cc}/${ct}</span>
+      </div>`;
+    cat.items.forEach(item=>{
+      const done=!!state[selectedDay]?.checks?.[item.id];
+      body+=`<div class="chk-row${done?' done':''}" onclick="toggleItem(${selectedDay},'${item.id}',true)">
+        <div class="chk${done?' done':''}">
+          ${done?`<svg width="11" height="11" viewBox="0 0 11 11" fill="none"><path d="M2 5.5l2.5 2.5 4.5-4.5" stroke="white" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>`:''}
+        </div>
+        <span class="chk-label${done?' done':''}">${item.label}</span>
+        ${done?'<span class="sparkle">✨</span>':''}
+      </div>`;
+    });
+    body+='</div>';
+  });
+
+  // notes
+  const notes=state[selectedDay]?.notes||'';
+  body+=`<div class="notes-section">
+    <div class="notes-label">📝 ملاحظات وتأملات اليوم</div>
+    <textarea rows="4" placeholder="دوّن ملاحظاتك وتأملاتك ودعاءك لهذا اليوم المبارك..."
+      oninput="updateNotes(${selectedDay},this.value)">${notes}</textarea>
+  </div>`;
+
+  // special day extras
+  if(day.golden){
+    body+=`<div class="arafa-card">
+      <div class="arafa-ayah">﴿ الْيَوْمَ أَكْمَلْتُ لَكُمْ دِينَكُمْ وَأَتْمَمْتُ عَلَيْكُمْ نِعْمَتِي ﴾</div>
+      <div class="arafa-dua">أفضل دعاء يوم عرفة:<br>«لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير»</div>
+    </div>`;
+  }
+  if(day.eid){
+    body+=`<div class="eid-card">
+      <div class="eid-emoji">🎊</div>
+      <div class="eid-text">تقبّل الله منا ومنكم صالح الأعمال</div>
+      <div class="eid-sub">كل عام وأنتم بخير</div>
+    </div>`;
+  }
+  if(c===TOTAL){
+    body+=`<div class="complete-card">
+      <div class="complete-emoji">🌟</div>
+      <div class="complete-title">ما شاء الله! أتممت هذا اليوم كاملاً</div>
+      <div class="complete-sub">اللهم تقبّل منا صالح الأعمال</div>
+    </div>`;
+  }
+
+  document.getElementById('panel-body').innerHTML=body;
+}
+
+function render(){
+  renderStats();
+  renderDaysGrid();
+  renderCatBars();
+  renderTable();
+  if(selectedDay) renderPanel();
+}
+
+// ──────────────────────────────────────────────
+// ACTIONS
+// ──────────────────────────────────────────────
+function toggleItem(dayNum, itemId, fromPanel=false){
+  state[dayNum].checks[itemId]=!state[dayNum].checks[itemId];
+  save();
+  render();
+}
+
+function updateNotes(dayNum, val){
+  state[dayNum].notes=val;
+  save();
+}
+
+function openPanel(dayNum){
+  selectedDay=dayNum;
+  document.getElementById('overlay').style.display='block';
+  document.getElementById('panel').style.display='block';
+  renderPanel();
+  document.body.style.overflow='hidden';
+}
+
+function closePanel(){
+  selectedDay=null;
+  document.getElementById('overlay').style.display='none';
+  document.getElementById('panel').style.display='none';
+  document.body.style.overflow='';
+}
+
+function panelNav(dir){
+  const idx=DAYS.findIndex(d=>d.num===selectedDay);
+  const next=DAYS[idx+dir];
+  if(next){ selectedDay=next.num; renderPanel(); }
+}
+
+function switchTab(tab){
+  document.getElementById('view-dashboard').style.display=tab==='dashboard'?'block':'none';
+  document.getElementById('view-table').style.display=tab==='table'?'block':'none';
+  document.getElementById('tab-dashboard').className='tab-btn'+(tab==='dashboard'?' on':'');
+  document.getElementById('tab-table').className='tab-btn'+(tab==='table'?' on':'');
+}
+
+function resetAll(){
+  if(confirm('هل تريد مسح جميع البيانات والبدء من جديد؟')){
+    state=initState();
+    save();
+    render();
+  }
+}
+
+// ──────────────────────────────────────────────
+// INIT
+// ──────────────────────────────────────────────
+load();
+render();
+</script>
+</body>
+</html>
